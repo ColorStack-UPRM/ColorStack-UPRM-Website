@@ -11,22 +11,31 @@ export default function Initiatives() {
   return (
     <section aria-labelledby="initiatives" className="bg-surface py-16 md:py-24">
       <Container>
-        <p className="mb-3 flex items-center gap-3 font-stackworks text-xs tracking-[0.15em] text-sage-700 uppercase">
-          <span aria-hidden="true" className="h-0.5 w-8 shrink-0 bg-accent" />
-          {t('initiatives')}
-        </p>
-        <Heading
-          level={2}
-          variant="section"
-          id="initiatives"
-          tabIndex={-1}
-          className="max-w-[16ch] min-w-0 wrap-break-word"
-        >
-          {t('initiativesHeadline')}
-        </Heading>
-        <p className="mt-6 max-w-xl text-base leading-relaxed text-sage-800 lg:text-lg">
-          {t('initiativesIntro')}
-        </p>
+        <div className="grid gap-6 lg:grid-cols-[3fr_2fr] lg:items-end lg:gap-16">
+          <div>
+            <p className="mb-3 flex items-center gap-3 font-stackworks text-xs tracking-[0.15em] text-sage-700 uppercase">
+              <span
+                aria-hidden="true"
+                className="h-0.5 w-8 shrink-0 bg-accent"
+              />
+              {t('initiatives')}
+            </p>
+
+            <Heading
+              level={2}
+              variant="section"
+              id="initiatives"
+              tabIndex={-1}
+              className="max-w-[14ch] min-w-0 wrap-break-word"
+            >
+              {t('initiativesHeadline')}
+            </Heading>
+          </div>
+
+          <p className="max-w-xl text-base leading-relaxed text-sage-800 lg:text-lg">
+            {t('initiativesIntro')}
+          </p>
+        </div>
         <NumberedRows items={initiativeRows} className="mt-12 lg:mt-16" />
         <div className="mt-8 text-chapter-dark">
           <Button variant="outline" to={membershipLink.to}>
