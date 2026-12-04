@@ -30,6 +30,7 @@ export const en = {
   initiativesIntro:
     'Spaces to build, learn, and prepare together for what comes after college.',
   initiativesParticipate: 'Participate',
+  initiativesPastProjects: 'See past projects',
   initiativesStackWorksTitle: 'StackWorks',
   initiativesStackWorksDescription:
     'The chapter’s planning and building arm. We work in two-week sprints, with a public board and open-source code.',
@@ -42,6 +43,12 @@ export const en = {
   initiativesCareerTitle: 'Career preparation',
   initiativesCareerDescription:
     'Résumé clinics, mock interviews, and guidance on applying for internships on time.',
+  pastProjects: 'Past Projects',
+  pastProjectsLabel: 'Past projects',
+  pastProjectsHeadline: 'What we’ve built',
+  pastProjectsComingSoon: 'Coming soon',
+  pastProjectsIntro: 'This is where we’ll share the chapter’s projects.',
+  pastProjectsCta: 'Explore our initiatives',
   events: 'Events',
   sponsors: 'Sponsors',
   notFound: '404 — Page not found',

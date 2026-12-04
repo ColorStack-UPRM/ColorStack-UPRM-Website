@@ -28,6 +28,7 @@ export const es = {
   initiativesIntro:
     'Espacios para construir, aprender y prepararnos juntos para lo que viene después del Colegio.',
   initiativesParticipate: 'Participa',
+  initiativesPastProjects: 'Ver proyectos anteriores',
   initiativesStackWorksTitle: 'StackWorks',
   initiativesStackWorksDescription:
     'El brazo del capítulo que planifica y construye. Trabajamos en sprints de dos semanas, con board público y código abierto.',
@@ -40,6 +41,12 @@ export const es = {
   initiativesCareerTitle: 'Preparación de carrera',
   initiativesCareerDescription:
     'Clínicas de résumé, simulacros de entrevista y guía para aplicar a internships a tiempo.',
+  pastProjects: 'Proyectos Anteriores',
+  pastProjectsLabel: 'Proyectos anteriores',
+  pastProjectsHeadline: 'Lo que hemos construido',
+  pastProjectsComingSoon: 'Próximamente',
+  pastProjectsIntro: 'Aquí compartiremos los proyectos del capítulo.',
+  pastProjectsCta: 'Conoce las iniciativas',
   events: 'Eventos',
   sponsors: 'Auspiciadores',
   notFound: '404 — Página no encontrada',
