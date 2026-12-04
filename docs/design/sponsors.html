@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sponsors layout review</title>
+    <style>
+      @font-face {
+        font-family: Montserrat;
+        src: url('../../public/fonts/montserrat-variable.woff2');
+        font-weight: 100 900;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: Mono;
+        src: url('../../public/fonts/jetbrains-mono-variable.woff2');
+        font-weight: 100 800;
+        font-display: swap;
+      }
+      /* Mirrors named tokens in src/styles/index.css for this standalone review. */
+      :root {
+        --surface: #eef2e9;
+        --chapter-dark: #06130e;
+        --chapter-white: #fff;
+        --forest-deep: #0c3b2a;
+        --forest: #12784a;
+        --highlight: #3fcb82;
+        --sage-800: #4a5a50;
+        --sage-200: #a6bfac;
+        --line: #d3dcca;
+        --accent: #ff5a36;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--surface);
+        color: var(--chapter-dark);
+        font-family: Montserrat, sans-serif;
+        line-height: 1.6;
+      }
+      button {
+        font: inherit;
+        min-height: 44px;
+        padding: 8px 20px;
+        border: 1px solid var(--chapter-dark);
+        border-radius: 30px;
+        background: transparent;
+        color: var(--chapter-dark);
+        cursor: pointer;
+      }
+      button[aria-pressed='true'] {
+        background: var(--chapter-dark);
+        color: var(--chapter-white);
+      }
+      :focus-visible {
+        outline: 3px solid var(--forest);
+        outline-offset: 4px;
+      }
+      .review {
+        background: var(--chapter-white);
+        border-bottom: 1px solid var(--line);
+        padding: 16px;
+      }
+      .review p {
+        margin: 0 0 12px;
+      }
+      .controls {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .container {
+        width: 100%;
+        max-width: 1280px;
+        margin: auto;
+        padding: 64px 16px;
+      }
+      .eyebrow,
+      .meta,
+      .slot,
+      .pending,
+      .action {
+        font-family: Mono, monospace;
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+      }
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-transform: uppercase;
+      }
+      .eyebrow:before {
+        content: '';
+        width: 32px;
+        height: 2px;
+        background: var(--accent);
+      }
+      h1 {
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+        text-transform: uppercase;
+        max-width: 14ch;
+        margin: 20px 0;
+      }
+      h2 {
+        font-size: 1.25rem;
+        text-transform: uppercase;
+        line-height: 1.2;
+      }
+      h3 {
+        font-size: 1.3rem;
+        line-height: 1.2;
+        text-transform: uppercase;
+        margin: 12px 0;
+      }
+      p {
+        margin: 0 0 16px;
+      }
+      .intro {
+        max-width: 60ch;
+        color: var(--sage-800);
+        font-size: 1.125rem;
+      }
+      .tiers {
+        margin-top: 48px;
+      }
+      .cards {
+        display: grid;
+        gap: 16px;
+        margin-top: 24px;
+      }
+      .card {
+        min-width: 0;
+        padding: 24px;
+        border: 1px solid var(--chapter-dark);
+        border-radius: 24px;
+        background: var(--chapter-white);
+      }
+      .card.featured {
+        background: var(--forest-deep);
+        color: var(--chapter-white);
+        border-color: var(--forest-deep);
+      }
+      .meta,
+      .card p {
+        color: var(--sage-800);
+      }
+      .featured .meta,
+      .featured p {
+        color: var(--sage-200);
+      }
+      .card .amount {
+        color: var(--forest);
+        font-family: Mono, monospace;
+        font-weight: 700;
+      }
+      .featured .amount {
+        color: var(--highlight);
+      }
+      .card ul {
+        padding-left: 20px;
+        margin-bottom: 0;
+      }
+      .card li {
+        margin-top: 12px;
+        font-size: 0.875rem;
+      }
+      .card li::marker {
+        color: var(--forest);
+      }
+      .featured li::marker {
+        color: var(--highlight);
+      }
+      .pending {
+        display: block;
+        margin-top: 24px;
+        font-weight: 700;
+      }
+      .logos-section {
+        margin-top: 40px;
+      }
+      .logos {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 0;
+      }
+      .slot {
+        padding: 24px 12px;
+        border: 1px dashed var(--sage-800);
+        border-radius: 16px;
+        min-height: 88px;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        color: var(--sage-800);
+      }
+      .package {
+        margin-top: 32px;
+        border-radius: 24px;
+        padding: 24px;
+        background: var(--chapter-dark);
+        color: var(--chapter-white);
+        display: grid;
+        gap: 24px;
+      }
+      .package h2 {
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        margin-top: 0;
+      }
+      .package p {
+        color: var(--sage-200);
+        max-width: 60ch;
+      }
+      .actions {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .action {
+        padding: 14px 20px;
+        border-radius: 32px;
+        border: 1px solid var(--sage-200);
+        text-align: center;
+        color: var(--chapter-white);
+      }
+      .action.primary {
+        background: var(--accent);
+        color: var(--chapter-dark);
+        border-color: var(--accent);
+      }
+      .note {
+        font-size: 0.875rem;
+        color: var(--sage-800);
+        margin-top: 24px;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      li,
+      span {
+        overflow-wrap: anywhere;
+      }
+      @media (min-width: 640px) {
+        .container {
+          padding: 80px 24px;
+        }
+        .cards {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .logos {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .actions {
+          flex-direction: row;
+          flex-wrap: wrap;
+        }
+        .package {
+          padding: 32px;
+        }
+      }
+      @media (min-width: 1024px) {
+        .container {
+          padding: 96px 32px;
+        }
+        .cards {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+        .logos {
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
+        .package {
+          grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+          align-items: center;
+        }
+        .actions {
+          justify-content: flex-end;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <aside class="review" aria-label="Review controls">
+      <p data-key="review"></p>
+      <div class="controls">
+        <button type="button" data-lang="es" aria-pressed="true">Español</button
+        ><button type="button" data-lang="en" aria-pressed="false">
+          English
+        </button>
+      </div>
+    </aside>
+    <main class="container">
+      <p class="eyebrow" data-key="eyebrow"></p>
+      <h1 data-key="heading"></h1>
+      <p class="intro" data-key="intro"></p>
+      <section class="tiers" aria-labelledby="tiers">
+        <h2 id="tiers" data-key="tiers"></h2>
+        <div class="cards" id="cards"></div>
+      </section>
+      <section class="logos-section" aria-labelledby="logos">
+        <h2 id="logos" data-key="logos"></h2>
+        <ul class="logos" id="slots"></ul>
+      </section>
+      <section class="package" aria-labelledby="package">
+        <div>
+          <h2 id="package" data-key="package"></h2>
+          <p data-key="packageBody"></p>
+        </div>
+        <div>
+          <div class="actions">
+            <span class="action primary" data-key="pdf"></span
+            ><span class="action" data-key="contact"></span>
+          </div>
+          <p class="pending" data-key="actionsPending"></p>
+        </div>
+      </section>
+      <p class="note" data-key="note"></p>
+    </main>
+    <script>
+      const copy = {
+        es: {
+          review:
+            'Revisión de diseño · #80. Todo el contenido de auspicio está pendiente de aprobación. No publicar estos ejemplos.',
+          eyebrow: 'Para empresas',
+          heading: 'Auspicia el capítulo',
+          intro:
+            'Conoce las oportunidades de colaboración con ColorStack UPRM.',
+          tiers: 'Niveles de auspicio',
+          logos: 'Área de logos · pendiente',
+          package: 'Paquete de auspicio',
+          packageBody:
+            'Consulta los niveles y beneficios en nuestro paquete de auspicio.',
+          pdf: 'Descargar PDF',
+          contact: 'Escríbenos',
+          actionsPending: 'Posiciones de acciones · destinos sin confirmar',
+          note: 'Solo para revisión: cuatro tarjetas y cinco espacios de logo muestran la distribución. No representan ofertas ni auspiciadores actuales. El número final dependerá del contenido aprobado.',
+          level: 'Nivel',
+          name: 'Nombre por confirmar',
+          amount: 'Monto por confirmar',
+          benefits: [
+            'Beneficio por confirmar',
+            'Condiciones y alcance por confirmar',
+            'Texto largo de ejemplo para revisar cómo se ajusta la tarjeta sin recortar el contenido.',
+          ],
+          pending: 'Ejemplo · no aprobado',
+          logo: 'Logo pendiente',
+        },
+        en: {
+          review:
+            'Design review · #80. All sponsorship content is awaiting approval. Do not publish these examples.',
+          eyebrow: 'For companies',
+          heading: 'Sponsor our chapter',
+          intro: 'Explore opportunities to collaborate with ColorStack UPRM.',
+          tiers: 'Sponsorship levels',
+          logos: 'Logo area · pending',
+          package: 'Sponsorship package',
+          packageBody:
+            'Explore the levels and benefits in our sponsorship package.',
+          pdf: 'Download PDF',
+          contact: 'Contact us',
+          actionsPending: 'Action positions · destinations unconfirmed',
+          note: 'Review only: four cards and five logo spaces demonstrate the layout. They do not represent current offers or sponsors. Final counts depend on approved content.',
+          level: 'Level',
+          name: 'Name to be confirmed',
+          amount: 'Amount to be confirmed',
+          benefits: [
+            'Benefit to be confirmed',
+            'Conditions and scope to be confirmed',
+            'Long example text to check how the card adapts without truncating its content.',
+          ],
+          pending: 'Example · not approved',
+          logo: 'Logo pending',
+        },
+      }
+      function render(lang) {
+        const c = copy[lang]
+        document.documentElement.lang = lang
+        document
+          .querySelectorAll('[data-key]')
+          .forEach((el) => (el.textContent = c[el.dataset.key]))
+        document
+          .querySelectorAll('[data-lang]')
+          .forEach((el) =>
+            el.setAttribute('aria-pressed', String(el.dataset.lang === lang)),
+          )
+        const cards = document.getElementById('cards')
+        cards.replaceChildren()
+        for (let i = 1; i <= 4; i++) {
+          const card = document.createElement('article')
+          card.className = 'card' + (i === 1 ? ' featured' : '')
+          const meta = document.createElement('span')
+          meta.className = 'meta'
+          meta.textContent = c.level + ' 0' + i
+          const h = document.createElement('h3')
+          h.textContent = c.name
+          const amount = document.createElement('p')
+          amount.className = 'amount'
+          amount.textContent = c.amount
+          const list = document.createElement('ul')
+          for (const benefit of c.benefits) {
+            const li = document.createElement('li')
+            li.textContent = benefit
+            list.append(li)
+          }
+          const pending = document.createElement('span')
+          pending.className = 'pending'
+          pending.textContent = c.pending
+          card.append(meta, h, amount, list, pending)
+          cards.append(card)
+        }
+        const slots = document.getElementById('slots')
+        slots.replaceChildren()
+        for (let i = 0; i < 5; i++) {
+          const li = document.createElement('li')
+          li.className = 'slot'
+          li.textContent = c.logo
+          slots.append(li)
+        }
+      }
+      document
+        .querySelectorAll('[data-lang]')
+        .forEach((el) =>
+          el.addEventListener('click', () => render(el.dataset.lang)),
+        )
+      render('es')
+    </script>
+  </body>
+</html>
