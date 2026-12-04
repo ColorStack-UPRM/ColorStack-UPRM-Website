@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import Container from '../components/Container'
+import Button from '../components/Button'
 import EventRow, { type EventRowItem } from '../components/EventRow'
 import Heading from '../components/Heading'
 import { events as configuredEvents } from '../config/events'
@@ -92,8 +93,6 @@ export default function Events({ entries = configuredEvents }: EventsProps) {
           )}
         </div>
 
-        {/* Not linked yet. When the link is approved, replace the handle span
-            with <Button variant="outline" href=…>. */}
         <div className="mt-10 flex flex-col items-start gap-5 rounded-3xl border border-dashed border-line bg-chapter-white/50 p-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-10 lg:mt-12 lg:p-10">
           <p className="min-w-0 flex-1 text-base leading-relaxed text-sage-800 sm:min-w-[18rem] lg:text-lg">
             <strong className="font-semibold text-sage-900">
@@ -102,9 +101,9 @@ export default function Events({ entries = configuredEvents }: EventsProps) {
             {t('eventsInstagramBody')}
           </p>
 
-          <span className="inline-flex items-center justify-center rounded-full border border-chapter-dark px-6 py-3 font-stackworks text-sm font-bold tracking-widest text-chapter-dark uppercase">
+          <Button variant="outline" href='https://www.instagram.com/colorstackuprm/'>
             {instagramHandle}
-          </span>
+          </Button>
         </div>
       </Container>
     </section>
