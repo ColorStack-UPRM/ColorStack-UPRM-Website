@@ -2,7 +2,7 @@
 
 Issue [#80](https://github.com/ColorStack-UPRM/ColorStack-UPRM-Website/issues/80) prepares the layout and content for [#81](https://github.com/ColorStack-UPRM/ColorStack-UPRM-Website/issues/81). The Sponsors route remains unchanged in this branch. Open [the bilingual layout preview](design/sponsors.html) in a browser; it is a review artifact, not a public page.
 
-**No sponsorship information is approved.** The repository owner confirmed on December 4, 2026 that all sponsorship content in the demo is placeholder. Use the layout, but do not publish its prices, names, benefits, sponsor relationships, popularity claim, or package year. [Content and approval questions](content/sponsors-content.md) distinguish existing assets from proposed copy and pending business details.
+**No sponsorship information is approved.** The repository owner confirmed on December 4, 2026 that all sponsorship content in the demo is placeholder. Use the layout, but do not publish its prices, names, benefits, sponsor relationships, popularity claim, or package year.
 
 ## Reference and desktop layout
 
