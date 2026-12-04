@@ -4,10 +4,12 @@ import Button from '../components/Button'
 import Container from '../components/Container'
 import NumberedRows from '../components/NumberedRows'
 import { initiativeRows } from '../config/initiatives'
-import { membershipLink } from '../config/navigation'
+import { homeSectionHref, membershipLink } from '../config/navigation'
 
 export default function Initiatives() {
   const { t } = useTranslation()
+  const pastProjectsHref = homeSectionHref('past-projects')
+
   return (
     <section aria-labelledby="initiatives" className="bg-surface py-16 md:py-24">
       <Container>
@@ -28,10 +30,25 @@ export default function Initiatives() {
           {t('initiativesIntro')}
         </p>
         <NumberedRows items={initiativeRows} className="mt-12 lg:mt-16" />
-        <div className="mt-8 text-chapter-dark">
-          <Button variant="outline" to={membershipLink.to}>
+        <div className="mt-8 flex flex-col gap-3 text-chapter-dark sm:flex-row sm:flex-wrap">
+          <Button
+            variant="outline"
+            to={membershipLink.to}
+            className="w-full sm:w-auto"
+          >
             {t('initiativesParticipate')}
           </Button>
+          {/* Shown only while the Past Projects section is available. */}
+          {pastProjectsHref && (
+            <Button
+              variant="coral"
+              to={pastProjectsHref}
+              className="w-full gap-3 sm:w-auto"
+            >
+              {t('initiativesPastProjects')}
+              <span aria-hidden="true">→</span>
+            </Button>
+          )}
         </div>
       </Container>
     </section>
