@@ -6,7 +6,12 @@ import Footer from './Footer'
 import { membershipLink, primaryNavigation } from '../config/navigation'
 import Container from './Container'
 
-const fullBleedPaths = new Set(['/', membershipLink.to, '/directiva'])
+const fullBleedPaths = new Set([
+  '/',
+  membershipLink.to,
+  '/directiva',
+  '/sponsors',
+])
 
 export default function Layout() {
   const { t } = useTranslation()
