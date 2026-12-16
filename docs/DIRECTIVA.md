@@ -1,15 +1,14 @@
 # Directiva design and content handoff
 
 Issue: [#66](https://github.com/ColorStack-UPRM/ColorStack-UPRM-Website/issues/66).
-Implementation follows in #67. The repository owner approved this design and
-content handoff on November 3, 2026. The preview includes all 12 directory members
-in source order; it does not introduce a production route.
+The repository owner approved this design and content handoff on November 3,
+2026. The design is now implemented at `/directiva`. The standalone HTML preview
+was removed; use the production page for current layout and content review.
 
 ## Deliverables
 
-- [Responsive bilingual layout preview](design/directiva.html): open the file in a
-  browser and resize from 320px to desktop. Choose EN or ES to review both.
-  Cards use the 12 directory names, supplied portraits, and proposed bilingual roles.
+- [Implemented page](../src/pages/Directiva.tsx): visit `/directiva` in the running
+  site and resize from 320px to desktop. Choose EN or ES to review both languages.
 - [Roster data](content/directiva-roster.csv): 12 unique people in source directory
   order. All photo paths are populated; crop approval fields remain blank.
 - [Source transcription](content/directiva-source.md): names, verbatim roles,
