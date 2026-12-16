@@ -146,7 +146,6 @@
       }
       .eyebrow,
       .meta,
-      .pending,
       .action {
         font-family: Mono, monospace;
         font-size: 0.75rem;
@@ -241,11 +240,6 @@
       }
       .featured li::marker {
         color: var(--highlight);
-      }
-      .pending {
-        display: block;
-        margin-top: 24px;
-        font-weight: 700;
       }
       .package {
         margin-top: 32px;
@@ -401,7 +395,7 @@
       const copy = {
         es: {
           review:
-            'Revisión de diseño · #80. Niveles y beneficios de la propuesta 2026–2027. Duración pendiente.',
+            'Revisión de diseño · #80. Niveles y beneficios de la propuesta 2026–2027.',
           eyebrow: 'Para empresas',
           heading: 'Auspicia el capítulo',
           intro:
@@ -412,9 +406,8 @@
             'Consulta los niveles y beneficios en la propuesta de auspicio.',
           pdf: 'Descargar PDF',
           contact: 'Escríbenos',
-          note: 'Contenido basado en las páginas 5 y 6 de la propuesta. El capítulo no tiene auspiciadores actuales, por lo que no se muestra un área de logos. La duración de cada auspicio sigue pendiente. Traducción al español para revisión.',
+          note: 'Contenido basado en las páginas 5 y 6 de la propuesta. El capítulo no tiene auspiciadores actuales, por lo que no se muestra un área de logos. Traducción al español para revisión.',
           level: 'Nivel',
-          pending: 'Duración por confirmar',
           more: 'Todos los beneficios',
           offers: [
             {
@@ -495,7 +488,7 @@
         },
         en: {
           review:
-            'Design review · #80. Levels and benefits from the 2026–2027 proposal. Duration remains pending.',
+            'Design review · #80. Levels and benefits from the 2026–2027 proposal.',
           eyebrow: 'For companies',
           heading: 'Sponsor our chapter',
           intro:
@@ -506,9 +499,8 @@
             'Explore the levels and benefits in the sponsorship proposal.',
           pdf: 'Download PDF',
           contact: 'Contact us',
-          note: 'Content based on pages 5 and 6 of the proposal. The chapter has no current sponsors, so no logo area is shown. The duration of each sponsorship remains unconfirmed.',
+          note: 'Content based on pages 5 and 6 of the proposal. The chapter has no current sponsors, so no logo area is shown.',
           level: 'Level',
-          pending: 'Duration to be confirmed',
           more: 'All benefits',
           offers: [
             {
@@ -619,14 +611,11 @@
             li.textContent = benefit
             list.append(li)
           }
-          const pending = document.createElement('span')
-          pending.className = 'pending'
-          pending.textContent = c.pending
           const details = document.createElement('details')
           const summary = document.createElement('summary')
           summary.textContent = c.more
           details.append(summary, list)
-          card.append(meta, h, amount, pending, details)
+          card.append(meta, h, amount, details)
           cards.append(card)
         }
       }

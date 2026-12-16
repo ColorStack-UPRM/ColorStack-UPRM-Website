@@ -1,6 +1,6 @@
 # Sponsors layout and content handoff
 
-Issue [#80](https://github.com/ColorStack-UPRM/ColorStack-UPRM-Website/issues/80) prepares the layout and content for [#81](https://github.com/ColorStack-UPRM/ColorStack-UPRM-Website/issues/81). The Sponsors route remains unchanged in this branch. Open [the bilingual layout preview](design/sponsors.html) in a browser; it is a review artifact, not a public page.
+Issue [#80](https://github.com/ColorStack-UPRM/ColorStack-UPRM-Website/issues/80) prepares the layout and content for [#81](https://github.com/ColorStack-UPRM/ColorStack-UPRM-Website/issues/81). The page is implemented at `/sponsors` (see [Editing the production page](#editing-the-production-page)). [The bilingual layout preview](design/sponsors.html) remains as the design reference; it is not a public page.
 
 The layout uses the demo PDF; the sponsorship content now uses `ColorStack UPRM Sponsorship Proposal.docx.pdf`, supplied by the repository owner on December 6, 2026. The owner authorized incorporating the answered information into this draft. Page 6 supplies the four tiers and their benefits; page 5 supplies the use of funds. The old demo's offers remain placeholders and are not used.
 
@@ -15,7 +15,7 @@ The preview includes every included benefit in page 6's comparison table, retain
 
 Funding copy covers cloud hosting, database services, microcontrollers, networking equipment, GPU resources, food, refreshments, and prizes (page 5). Membership totals are omitted because the source uses both 164 and 162. Employers of members/alumni are not presented as sponsors.
 
-The chapter has no current sponsors (confirmed by the repository owner on December 15, 2026). Chapter President Anthony Torres approved publishing the full proposal PDF on December 15, 2026, including the contact details on pages 2 and 7. It is served from `/documents/colorstack-uprm-sponsorship-proposal-2026-2027.pdf` (`public/documents/`), and the preview's “Download PDF” action links to it. “Contact us” opens an email to colorstack@uprm.edu, the same address used in the footer and on the proposal. No source states sponsorship duration, so each card keeps a visible “Duration to be confirmed” label.
+The chapter has no current sponsors (confirmed by the repository owner on December 15, 2026). Chapter President Anthony Torres approved publishing the full proposal PDF on December 15, 2026, including the contact details on pages 2 and 7. It is served from `/documents/colorstack-uprm-sponsorship-proposal-2026-2027.pdf` (`public/documents/`), and the preview's “Download PDF” action links to it. “Contact us” opens an email to colorstack@uprm.edu, the same address used in the footer and on the proposal.
 
 ## Reference and desktop layout
 
@@ -42,7 +42,7 @@ Use a 16px card gap and 24px internal padding. Cards grow with copy; do not trun
 
 ## Branding and accessibility
 
-Reuse `Container`, `Heading`, and `Button` in #81. Keep `/sponsors` as a standalone route with one `h1`; use `h2` for tiers, sponsors (when present), and package, and `h3` for individual tier names. The review-only controls and pending labels are not production copy.
+Reuse `Container`, `Heading`, and `Button` in #81. Keep `/sponsors` as a standalone route with one `h1`; use `h2` for tiers, sponsors (when present), and package, and `h3` for individual tier names. The review-only controls are not production copy.
 
 Use the existing Montserrat and JetBrains Mono fonts. Colors follow [Design Tokens](DESIGN-TOKENS.md): `surface`, `chapter-dark`, `chapter-white`, `forest-deep`, `forest`, `highlight`, `sage-800`, `sage-200`, and `line`. Use dark text on coral actions. Do not publish empty or placeholder sponsor slots. Do not recolor third-party logos.
 
@@ -54,11 +54,11 @@ Store tiers and sponsor entries in typed data; the sponsor list starts empty, wi
 
 Keep the contact destination (`mailto:colorstack@uprm.edu`) and package URL (`/documents/colorstack-uprm-sponsorship-proposal-2026-2027.pdf`) in one shared config so the Sponsors page and footer use the same values. A missing value means the action is not rendered; never use `#`, a fabricated URL, or a disabled download to represent unavailable information. The proposal includes Resume Book access at every level and first look for Platinum; preserve this distinction in the copy. Implementing actual access or distributing student data is outside this page.
 
-The sourced tier and funding copy is ready for implementation review in #81. Render the sponsors section only when the list has at least one confirmed entry; with no current sponsors it does not appear. Do not state a sponsorship duration until the chapter confirms one.
+The sourced tier and funding copy is ready for implementation review in #81. Render the sponsors section only when the list has at least one confirmed entry; with no current sponsors it does not appear.
 
 ## Validation
 
-Open `docs/design/sponsors.html` directly or serve the repository root. Switch between ES and EN. Check 320, 390, 640, 768, 1024, and 1440px widths. Verify every text block fits, all four cards remain in order, and review controls work with the keyboard. Check 200% text sizing and longer translated copy. Confirm pending commercial details are visibly labeled, “Download PDF” opens the proposal, and “Contact us” starts an email to colorstack@uprm.edu.
+Open `docs/design/sponsors.html` directly or serve the repository root. Switch between ES and EN. Check 320, 390, 640, 768, 1024, and 1440px widths. Verify every text block fits, all four cards remain in order, and review controls work with the keyboard. Check 200% text sizing and longer translated copy. Confirm “Download PDF” opens the proposal, and “Contact us” starts an email to colorstack@uprm.edu.
 
 Issue #80 remains open until the layout and proposed copy are reviewed and the content status is accepted. Unapproved information may remain explicitly pending in the handoff, but it must not silently become public content.
 
@@ -67,3 +67,12 @@ Issue #80 remains open until the layout and proposed copy are reviewed and the c
 On December 4, 2026, the standalone preview passed 24 Chromium layout scenarios: ES and EN at 320, 390, 640, 768, 1024, and 1440px, with normal and 200% root text sizing. Normal-size checks also inspected individual elements for horizontal overflow. The language controls worked with Tab and Enter; no script or console errors were observed. Spanish mobile and English desktop screenshots were visually checked against the demo hierarchy. This is preview validation, not cross-browser acceptance of the future production page.
 
 On December 15, 2026, after the proposal content, PDF and contact changes, the preview was rechecked in headless Chromium: the page loaded with no console messages, the PDF was served as `application/pdf` and matched the supplied file byte for byte, and the two package actions linked to the PDF and `mailto:colorstack@uprm.edu`. The Spanish desktop layout at 1440px was checked visually. Narrow widths were not rechecked in this pass because headless Chrome does not render below 500px.
+
+## Editing the production page
+
+- `src/config/sponsors.ts` holds the tiers, the sponsor list and the shared links. Array order is display order.
+- Each benefit is a translation key plus an optional detail key (for example, "Company table" plus "3 events"). Add new wording to both `src/i18n/es.ts` and `src/i18n/en.ts`.
+- `featured: true` gives a tier the dark green card.
+- `sponsorshipLinks` is shared with the footer. An empty value hides its link.
+- The sponsors section only appears once `sponsors` has an entry. Each entry needs an approved logo in `public/`, its intrinsic width and height, and optionally the company website.
+- `src/components/SponsorTierCard.tsx` renders one tier; `src/pages/Sponsors.tsx` composes the page.
