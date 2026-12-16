@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sponsors layout review</title>
+    <style>
+      @font-face {
+        font-family: Montserrat;
+        src: url('../../public/fonts/montserrat-variable.woff2');
+        font-weight: 100 900;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: Mono;
+        src: url('../../public/fonts/jetbrains-mono-variable.woff2');
+        font-weight: 100 800;
+        font-display: swap;
+      }
+      details {
+        margin-top: 20px;
+      }
+      summary {
+        cursor: pointer;
+        min-height: 44px;
+        padding: 10px 0;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        list-style: none;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary::after {
+        content: '';
+        width: 8px;
+        height: 8px;
+        flex-shrink: 0;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        transform: rotate(45deg);
+        transition: transform 200ms ease;
+      }
+      details[open] summary::after {
+        transform: rotate(225deg);
+      }
+      .card {
+        transition:
+          transform 220ms ease,
+          box-shadow 220ms ease,
+          border-color 220ms ease;
+      }
+      .card:focus-within {
+        box-shadow: 0 12px 28px -16px rgb(6 19 14 / 30%);
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .card:hover {
+          transform: translateY(-6px);
+          box-shadow: 0 20px 36px -20px rgb(6 19 14 / 38%);
+          border-color: var(--forest);
+        }
+        .card.featured:hover {
+          border-color: var(--highlight);
+        }
+        summary:hover {
+          color: var(--forest);
+        }
+        .featured summary:hover {
+          color: var(--highlight);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .card,
+        summary::after {
+          transition: none;
+        }
+        .card:hover {
+          transform: none;
+        }
+      }
+      .featured summary:focus-visible {
+        outline-color: var(--chapter-white);
+      }
+      /* Mirrors named tokens in src/styles/index.css for this standalone review. */
+      :root {
+        --surface: #eef2e9;
+        --chapter-dark: #06130e;
+        --chapter-white: #fff;
+        --forest-deep: #0c3b2a;
+        --forest: #12784a;
+        --highlight: #3fcb82;
+        --sage-800: #4a5a50;
+        --sage-200: #a6bfac;
+        --line: #d3dcca;
+        --accent: #ff5a36;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--surface);
+        color: var(--chapter-dark);
+        font-family: Montserrat, sans-serif;
+        line-height: 1.6;
+      }
+      button {
+        font: inherit;
+        min-height: 44px;
+        padding: 8px 20px;
+        border: 1px solid var(--chapter-dark);
+        border-radius: 30px;
+        background: transparent;
+        color: var(--chapter-dark);
+        cursor: pointer;
+      }
+      button[aria-pressed='true'] {
+        background: var(--chapter-dark);
+        color: var(--chapter-white);
+      }
+      :focus-visible {
+        outline: 3px solid var(--forest);
+        outline-offset: 4px;
+      }
+      .review {
+        background: var(--chapter-white);
+        border-bottom: 1px solid var(--line);
+        padding: 16px;
+      }
+      .review p {
+        margin: 0 0 12px;
+      }
+      .controls {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .container {
+        width: 100%;
+        max-width: 1280px;
+        margin: auto;
+        padding: 64px 16px;
+      }
+      .eyebrow,
+      .meta,
+      .pending,
+      .action {
+        font-family: Mono, monospace;
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+      }
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-transform: uppercase;
+      }
+      .eyebrow:before {
+        content: '';
+        width: 32px;
+        height: 2px;
+        background: var(--accent);
+      }
+      h1 {
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+        text-transform: uppercase;
+        max-width: 14ch;
+        margin: 20px 0;
+      }
+      h2 {
+        font-size: 1.25rem;
+        text-transform: uppercase;
+        line-height: 1.2;
+      }
+      h3 {
+        font-size: 1.3rem;
+        line-height: 1.2;
+        text-transform: uppercase;
+        margin: 12px 0;
+      }
+      p {
+        margin: 0 0 16px;
+      }
+      .intro {
+        max-width: 60ch;
+        color: var(--sage-800);
+        font-size: 1.125rem;
+      }
+      .tiers {
+        margin-top: 48px;
+      }
+      .cards {
+        display: grid;
+        align-items: start;
+        gap: 16px;
+        margin-top: 24px;
+      }
+      .card {
+        min-width: 0;
+        padding: 24px;
+        border: 1px solid var(--chapter-dark);
+        border-radius: 24px;
+        background: var(--chapter-white);
+      }
+      .card.featured {
+        background: var(--forest-deep);
+        color: var(--chapter-white);
+        border-color: var(--forest-deep);
+      }
+      .meta,
+      .card p {
+        color: var(--sage-800);
+      }
+      .featured .meta,
+      .featured p {
+        color: var(--sage-200);
+      }
+      .card .amount {
+        color: var(--forest);
+        font-family: Mono, monospace;
+        font-weight: 700;
+      }
+      .featured .amount {
+        color: var(--highlight);
+      }
+      .card ul {
+        padding-left: 20px;
+        margin-bottom: 0;
+      }
+      .card li {
+        margin-top: 12px;
+        font-size: 0.875rem;
+      }
+      .card li::marker {
+        color: var(--forest);
+      }
+      .featured li::marker {
+        color: var(--highlight);
+      }
+      .pending {
+        display: block;
+        margin-top: 24px;
+        font-weight: 700;
+      }
+      .package {
+        margin-top: 32px;
+        border-radius: 24px;
+        padding: 24px;
+        background: var(--chapter-dark);
+        color: var(--chapter-white);
+        display: grid;
+        gap: 24px;
+      }
+      .package h2 {
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        margin-top: 0;
+      }
+      .package p {
+        color: var(--sage-200);
+        max-width: 60ch;
+      }
+      .actions {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .action {
+        padding: 14px 20px;
+        border-radius: 32px;
+        border: 1px solid var(--sage-200);
+        text-align: center;
+        color: var(--chapter-white);
+        text-decoration: none;
+      }
+      .action.primary {
+        background: var(--accent);
+        color: var(--chapter-dark);
+        border-color: var(--accent);
+      }
+      /* Mirrors the shared Button hover treatment in this static preview. */
+      .action {
+        transition:
+          background-color 200ms ease-out,
+          box-shadow 200ms ease-out,
+          translate 200ms ease-out;
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .action:hover {
+          translate: 0 -2px;
+          box-shadow:
+            0 10px 15px -3px rgb(0 0 0 / 10%),
+            0 4px 6px -4px rgb(0 0 0 / 10%);
+          background-color: rgb(255 255 255 / 10%);
+        }
+        .action.primary:hover {
+          background-color: color-mix(in srgb, var(--accent) 90%, transparent);
+        }
+        .action:active {
+          translate: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .action {
+          transition: none;
+        }
+        .action:hover {
+          translate: none;
+        }
+      }
+      .note {
+        font-size: 0.875rem;
+        color: var(--sage-800);
+        margin-top: 24px;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      li,
+      span {
+        overflow-wrap: anywhere;
+      }
+      @media (min-width: 640px) {
+        .container {
+          padding: 80px 24px;
+        }
+        .cards {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .actions {
+          flex-direction: row;
+          flex-wrap: wrap;
+        }
+        .package {
+          padding: 32px;
+        }
+      }
+      @media (min-width: 1024px) {
+        .container {
+          padding: 96px 32px;
+        }
+        .cards {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+        .package {
+          grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+          align-items: center;
+        }
+        .actions {
+          justify-content: flex-end;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <aside class="review" aria-label="Review controls">
+      <p data-key="review"></p>
+      <div class="controls">
+        <button type="button" data-lang="es" aria-pressed="true">Español</button
+        ><button type="button" data-lang="en" aria-pressed="false">
+          English
+        </button>
+      </div>
+    </aside>
+    <main class="container">
+      <p class="eyebrow" data-key="eyebrow"></p>
+      <h1 data-key="heading"></h1>
+      <p class="intro" data-key="intro"></p>
+      <section class="tiers" aria-labelledby="tiers">
+        <h2 id="tiers" data-key="tiers"></h2>
+        <div class="cards" id="cards"></div>
+      </section>
+      <section class="package" aria-labelledby="package">
+        <div>
+          <h2 id="package" data-key="package"></h2>
+          <p data-key="packageBody"></p>
+        </div>
+        <div>
+          <div class="actions">
+            <a
+              class="action primary"
+              href="../../public/documents/colorstack-uprm-sponsorship-proposal-2026-2027.pdf"
+              data-key="pdf"
+            ></a
+            ><a
+              class="action"
+              href="mailto:colorstack@uprm.edu"
+              data-key="contact"
+            ></a>
+          </div>
+        </div>
+      </section>
+      <p class="note" data-key="note"></p>
+    </main>
+    <script>
+      const copy = {
+        es: {
+          review:
+            'Revisión de diseño · #80. Niveles y beneficios de la propuesta 2026–2027. Duración pendiente.',
+          eyebrow: 'Para empresas',
+          heading: 'Auspicia el capítulo',
+          intro:
+            'Tu apoyo ayuda a cubrir servicios de servidores y bases de datos, microcontroladores, equipos de redes, recursos de GPU, comida, refrigerios y premios para actividades técnicas y de desarrollo profesional.',
+          tiers: 'Niveles de auspicio',
+          package: 'Paquete de auspicio 2026–2027',
+          packageBody:
+            'Consulta los niveles y beneficios en la propuesta de auspicio.',
+          pdf: 'Descargar PDF',
+          contact: 'Escríbenos',
+          note: 'Contenido basado en las páginas 5 y 6 de la propuesta. El capítulo no tiene auspiciadores actuales, por lo que no se muestra un área de logos. La duración de cada auspicio sigue pendiente. Traducción al español para revisión.',
+          level: 'Nivel',
+          pending: 'Duración por confirmar',
+          more: 'Todos los beneficios',
+          offers: [
+            {
+              name: 'Bronze',
+              amount: '$500',
+              benefits: [
+                'Resume Book de estudiantes de computación de UPRM: Acceso',
+                'Logo en el website del capítulo',
+                'Publicaciones en redes sobre la empresa: 1 publicación destacada',
+                'Reconocimiento en el boletín semanal: 1 edición',
+              ],
+            },
+            {
+              name: 'Silver',
+              amount: '$1,000',
+              benefits: [
+                'Informe anual de impacto',
+                'Resume Book de estudiantes de computación de UPRM: Acceso',
+                'Ofertas de internado y co-op enviadas a miembros',
+                'Presentación de la empresa en el evento de inicio del capítulo',
+                'Mesa de la empresa con distribución de artículos promocionales: 1 evento',
+                'Participación como juez en competencias del capítulo: 1 evento',
+                'Logo en el website del capítulo',
+                'Publicaciones en redes sobre la empresa: 2 publicaciones',
+                'Reconocimiento en el boletín semanal: 3 ediciones',
+                'Logo en flyers y presentaciones de talleres: Preparación para Career Week',
+                'Nombre de la empresa como «Presentado por»: 1 evento',
+              ],
+            },
+            {
+              name: 'Gold',
+              amount: '$2,000',
+              benefits: [
+                'Informe anual de impacto',
+                'Resume Book de estudiantes de computación de UPRM: Acceso',
+                'Ofertas de internado y co-op enviadas a miembros',
+                'Presentación de la empresa en el evento de inicio del capítulo',
+                'Mesa de la empresa con distribución de artículos promocionales: 3 eventos',
+                'Presencia de reclutadores en la preparación para Job Fair Week: 2 sesiones',
+                'Entrevistas de práctica y revisión de résumés: 1 sesión',
+                'Noche de networking con la empresa: 1 por año',
+                'Participación como juez en competencias del capítulo: 2 eventos',
+                'Reto diseñado por la empresa o categoría de premio',
+                'Logo en el website del capítulo',
+                'Publicaciones en redes sobre la empresa: 4 publicaciones',
+                'Reconocimiento en el boletín semanal: 6 ediciones',
+                'Logo en flyers y presentaciones de talleres: Todos los eventos',
+                'Nombre de la empresa como «Presentado por»: 3 eventos',
+                'Banner en eventos y en el espacio del capítulo',
+                'Logo en la camiseta oficial de miembros',
+              ],
+            },
+            {
+              name: 'Platinum',
+              amount: '$3,500',
+              benefits: [
+                'Informe anual de impacto: Informe y llamada de seguimiento',
+                'Resume Book de estudiantes de computación de UPRM: Acceso anticipado',
+                'Ofertas de internado y co-op enviadas a miembros',
+                'Presentación de la empresa en el evento de inicio del capítulo',
+                'Mesa de la empresa con distribución de artículos promocionales: Todos los eventos',
+                'Presencia de reclutadores en la preparación para Job Fair Week: Todas las sesiones',
+                'Entrevistas de práctica y revisión de résumés: Serie completa',
+                'Noche de networking con la empresa: 2 por año',
+                'Participación como juez en competencias del capítulo: Todas las competencias',
+                'Reto diseñado por la empresa o categoría de premio: 2 retos',
+                'Auspicio titular del Game Jam',
+                'Logo en el website del capítulo',
+                'Publicaciones en redes sobre la empresa: Publicación destacada mensual',
+                'Reconocimiento en el boletín semanal: Cada edición',
+                'Logo en flyers y presentaciones de talleres: Todos los eventos, ubicación principal',
+                'Nombre de la empresa como «Presentado por»: 5 eventos',
+                'Banner en eventos y en el espacio del capítulo',
+                'Logo en la camiseta oficial de miembros',
+              ],
+            },
+          ],
+        },
+        en: {
+          review:
+            'Design review · #80. Levels and benefits from the 2026–2027 proposal. Duration remains pending.',
+          eyebrow: 'For companies',
+          heading: 'Sponsor our chapter',
+          intro:
+            'Your support helps cover cloud hosting and database services, microcontrollers, networking equipment, GPU resources, food, refreshments and prizes for technical and professional development activities.',
+          tiers: 'Sponsorship levels',
+          package: '2026–2027 sponsorship package',
+          packageBody:
+            'Explore the levels and benefits in the sponsorship proposal.',
+          pdf: 'Download PDF',
+          contact: 'Contact us',
+          note: 'Content based on pages 5 and 6 of the proposal. The chapter has no current sponsors, so no logo area is shown. The duration of each sponsorship remains unconfirmed.',
+          level: 'Level',
+          pending: 'Duration to be confirmed',
+          more: 'All benefits',
+          offers: [
+            {
+              name: 'Bronze',
+              amount: '$500',
+              benefits: [
+                'Resume Book of UPRM computing students: Access',
+                'Logo on chapter website',
+                'Social media posts about your company: 1 spotlight',
+                'Recognition in the weekly newsletter: 1 issue',
+              ],
+            },
+            {
+              name: 'Silver',
+              amount: '$1,000',
+              benefits: [
+                'Year-end impact report',
+                'Resume Book of UPRM computing students: Access',
+                'Internship and co-op postings sent to members',
+                'Company introduction at chapter kickoff',
+                'Company table with swag distribution: 1 event',
+                'Company judge at a chapter competition: 1 event',
+                'Logo on chapter website',
+                'Social media posts about your company: 2 posts',
+                'Recognition in the weekly newsletter: 3 issues',
+                'Logo on flyers and workshop slides: Career Week Prep',
+                '“Presented by” naming on chapter events: 1 event',
+              ],
+            },
+            {
+              name: 'Gold',
+              amount: '$2,000',
+              benefits: [
+                'Year-end impact report',
+                'Resume Book of UPRM computing students: Access',
+                'Internship and co-op postings sent to members',
+                'Company introduction at chapter kickoff',
+                'Company table with swag distribution: 3 events',
+                'Recruiter presence at Job Fair Week Prep: 2 sessions',
+                'Mock interviews and résumé feedback: 1 session',
+                'Company networking night: 1 per year',
+                'Company judge at a chapter competition: 2 events',
+                'Sponsor-designed challenge or prize category',
+                'Logo on chapter website',
+                'Social media posts about your company: 4 posts',
+                'Recognition in the weekly newsletter: 6 issues',
+                'Logo on flyers and workshop slides: All events',
+                '“Presented by” naming on chapter events: 3 events',
+                'Banner at events and in chapter space',
+                'Logo on official chapter member shirt',
+              ],
+            },
+            {
+              name: 'Platinum',
+              amount: '$3,500',
+              benefits: [
+                'Year-end impact report: Report and debrief call',
+                'Resume Book of UPRM computing students: First look',
+                'Internship and co-op postings sent to members',
+                'Company introduction at chapter kickoff',
+                'Company table with swag distribution: All events',
+                'Recruiter presence at Job Fair Week Prep: All sessions',
+                'Mock interviews and résumé feedback: Full series',
+                'Company networking night: 2 per year',
+                'Company judge at a chapter competition: All competitions',
+                'Sponsor-designed challenge or prize category: 2 challenges',
+                'Game Jam title sponsorship',
+                'Logo on chapter website',
+                'Social media posts about your company: Monthly feature',
+                'Recognition in the weekly newsletter: Every issue',
+                'Logo on flyers and workshop slides: All events, top placement',
+                '“Presented by” naming on chapter events: 5 events',
+                'Banner at events and in chapter space',
+                'Logo on official chapter member shirt',
+              ],
+            },
+          ],
+        },
+      }
+      function render(lang) {
+        const c = copy[lang]
+        document.documentElement.lang = lang
+        document
+          .querySelectorAll('[data-key]')
+          .forEach((el) => (el.textContent = c[el.dataset.key]))
+        document
+          .querySelectorAll('[data-lang]')
+          .forEach((el) =>
+            el.setAttribute('aria-pressed', String(el.dataset.lang === lang)),
+          )
+        const cards = document.getElementById('cards')
+        cards.replaceChildren()
+        for (let i = 1; i <= 4; i++) {
+          const card = document.createElement('article')
+          card.className =
+            'card' + (c.offers[i - 1].name === 'Platinum' ? ' featured' : '')
+          const meta = document.createElement('span')
+          meta.className = 'meta'
+          meta.textContent = c.level + ' 0' + i
+          const h = document.createElement('h3')
+          h.textContent = c.offers[i - 1].name
+          const amount = document.createElement('p')
+          amount.className = 'amount'
+          amount.textContent = c.offers[i - 1].amount
+          const list = document.createElement('ul')
+          for (const benefit of c.offers[i - 1].benefits) {
+            const li = document.createElement('li')
+            li.textContent = benefit
+            list.append(li)
+          }
+          const pending = document.createElement('span')
+          pending.className = 'pending'
+          pending.textContent = c.pending
+          const details = document.createElement('details')
+          const summary = document.createElement('summary')
+          summary.textContent = c.more
+          details.append(summary, list)
+          card.append(meta, h, amount, pending, details)
+          cards.append(card)
+        }
+      }
+      document
+        .querySelectorAll('[data-lang]')
+        .forEach((el) =>
+          el.addEventListener('click', () => render(el.dataset.lang)),
+        )
+      render('es')
+    </script>
+  </body>
+</html>
