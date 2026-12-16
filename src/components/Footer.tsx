@@ -1,6 +1,7 @@
 import { useTranslation } from '../i18n/useTranslation'
 import { Link } from 'react-router-dom'
 import { membershipLink, primaryNavigation } from '../config/navigation'
+import { sponsorshipLinks } from '../config/sponsors'
 import FooterColumn from './FooterColumn'
 import Container from './Container'
 
@@ -65,11 +66,16 @@ export default function Footer() {
                   {t('becomeSponsor')}
                 </Link>
               </li>
-              <li>
-                <a href="mailto:colorstack@uprm.edu" className={linkClassName}>
-                  colorstack@uprm.edu
-                </a>
-              </li>
+              {sponsorshipLinks.email && (
+                <li>
+                  <a
+                    href={`mailto:${sponsorshipLinks.email}`}
+                    className={linkClassName}
+                  >
+                    {sponsorshipLinks.email}
+                  </a>
+                </li>
+              )}
             </ul>
           </FooterColumn>
         </div>
