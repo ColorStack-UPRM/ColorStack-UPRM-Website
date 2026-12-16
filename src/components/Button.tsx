@@ -1,4 +1,8 @@
-import type { ButtonHTMLAttributes, AnchorHTMLAttributes, ReactNode } from 'react'
+import type {
+  ButtonHTMLAttributes,
+  AnchorHTMLAttributes,
+  ReactNode,
+} from 'react'
 import { Link, type LinkProps } from 'react-router-dom'
 
 type ButtonVariant = 'coral' | 'outline' | 'header'
@@ -23,9 +27,7 @@ type ActionButtonProps = SharedProps &
   }
 
 export type ButtonProps =
-  | InternalLinkProps
-  | ExternalLinkProps
-  | ActionButtonProps
+  InternalLinkProps | ExternalLinkProps | ActionButtonProps
 
 const variantStyles: Record<ButtonVariant, string> = {
   coral:
@@ -37,7 +39,7 @@ const variantStyles: Record<ButtonVariant, string> = {
 }
 
 const baseStyles =
-  'inline-flex min-h-11 items-center justify-center rounded-full px-6 py-3 text-center text-xs font-bold tracking-wider uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none'
+  'inline-flex min-h-11 items-center justify-center rounded-full px-6 py-3 text-center text-xs font-bold tracking-wider uppercase transition-[color,background-color,border-color,box-shadow,translate] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 disabled:hover:translate-y-0 disabled:hover:shadow-none motion-reduce:hover:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none'
 
 export default function Button(props: ButtonProps) {
   const { variant = 'coral', className = '', children } = props
