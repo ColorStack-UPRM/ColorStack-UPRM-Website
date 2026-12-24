@@ -123,6 +123,10 @@ export const en = {
   chapterDescription:
     'ColorStack student chapter at the University of Puerto Rico, Mayagüez. Built and maintained by StackWorks.',
   navigation: 'Navigation',
+  footerInstagram: 'Instagram',
+  footerStackWorks: 'StackWorks GitHub',
+  footerStoreComingSoon: 'Store (coming soon)',
+  footerSponsorshipPdf: 'Sponsorship package (PDF)',
   community: 'Community',
   companies: 'Companies',
   becomeSponsor: 'Become a Sponsor',
