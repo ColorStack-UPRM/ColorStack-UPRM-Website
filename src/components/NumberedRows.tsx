@@ -1,12 +1,5 @@
-import type { TranslationKey } from '../i18n/es'
+import type { NumberedRowItem } from '../types/numberedRow'
 import { useTranslation } from '../i18n/useTranslation'
-
-export type NumberedRowItem = {
-  id: string
-  title: TranslationKey
-  description: TranslationKey
-  icon: string
-}
 
 type NumberedRowsProps = {
   items: readonly NumberedRowItem[]
