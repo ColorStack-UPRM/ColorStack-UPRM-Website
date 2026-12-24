@@ -2,10 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from '../i18n/useTranslation'
 import Button from './Button'
 import { membershipFaq } from '../config/membershipFAQ'
-
-const COLORSTACK_NATIONAL_URL = 'https://app.colorstack.io/apply'
-const COLORSTACK_UPRM_URL =
-  'https://docs.google.com/forms/d/e/1FAIpQLScdUMYJDIGzWhOP-3V3JzVuHLwzZKWNJVW8lkmHj1nTjFLHJg/viewform'
+import { membershipApplicationLinks } from '../config/membershipLinks'
 
 // Must match the duration-500 class on the answer panels below.
 const ACCORDION_DURATION_MS = 500
@@ -87,7 +84,7 @@ export default function MembershipCard() {
             <Button
               variant="coral"
               className="w-full"
-              href={COLORSTACK_NATIONAL_URL}
+              href={membershipApplicationLinks.national}
               aria-describedby="membership-email-note"
             >
               {t('colorStackNationalLabel')}
@@ -95,7 +92,7 @@ export default function MembershipCard() {
             <Button
               variant="coral"
               className="w-full"
-              href={COLORSTACK_UPRM_URL}
+              href={membershipApplicationLinks.chapter}
               aria-describedby="membership-email-note"
             >
               {t('colorStackUPRMLabel')}
