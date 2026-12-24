@@ -124,6 +124,10 @@ export const es = {
   chapterDescription:
     'Capítulo estudiantil de ColorStack en la Universidad de Puerto Rico, Recinto Universitario de Mayagüez. Creado y mantenido por StackWorks.',
   navigation: 'Navegación',
+  footerInstagram: 'Instagram',
+  footerStackWorks: 'GitHub de StackWorks',
+  footerStoreComingSoon: 'Tienda (próximamente)',
+  footerSponsorshipPdf: 'Paquete de auspicio (PDF)',
   community: 'Comunidad',
   companies: 'Empresas',
   becomeSponsor: 'Auspicia el capítulo',

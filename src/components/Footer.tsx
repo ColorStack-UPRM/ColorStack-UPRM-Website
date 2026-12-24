@@ -1,13 +1,21 @@
 import { useTranslation } from '../i18n/useTranslation'
 import { Link } from 'react-router-dom'
+import {
+  colorStackNationalUrl,
+  instagram,
+  stackWorksGitHubUrl,
+} from '../config/community'
 import { membershipLink, primaryNavigation } from '../config/navigation'
 import { sponsorshipLinks } from '../config/sponsors'
+import type { TranslationKey } from '../i18n/es'
 import FooterColumn from './FooterColumn'
 import Container from './Container'
 
 const communityLinks = [
-  { label: 'Instagram', href: 'https://www.instagram.com/colorstackuprm/' },
-]
+  { label: 'footerInstagram', href: instagram.url },
+  { label: 'footerStackWorks', href: stackWorksGitHubUrl },
+  { label: 'colorStackNationalLabel', href: colorStackNationalUrl },
+] satisfies { label: TranslationKey; href: string }[]
 
 const linkClassName =
   'inline-block py-1 text-sm text-chapter-white/70 hover:text-chapter-white hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-chapter-white'
@@ -52,10 +60,13 @@ export default function Footer() {
               {communityLinks.map(({ href, label }) => (
                 <li key={href}>
                   <a href={href} className={linkClassName}>
-                    {label}
+                    {t(label)}
                   </a>
                 </li>
               ))}
+              <li className="py-1 text-sm text-chapter-white/70">
+                {t('footerStoreComingSoon')}
+              </li>
             </ul>
           </FooterColumn>
 
@@ -66,6 +77,13 @@ export default function Footer() {
                   {t('becomeSponsor')}
                 </Link>
               </li>
+              {sponsorshipLinks.proposal && (
+                <li>
+                  <a href={sponsorshipLinks.proposal} className={linkClassName}>
+                    {t('footerSponsorshipPdf')}
+                  </a>
+                </li>
+              )}
               {sponsorshipLinks.email && (
                 <li>
                   <a
