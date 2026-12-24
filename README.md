@@ -48,6 +48,8 @@ to `main`, one issue per branch per PR, and only the Lead merges.
 
 For bilingual content, see [Adding translations](docs/TRANSLATIONS.md).
 To add or change events, see [Updating the events agenda](docs/EVENTS.md).
+Page titles, descriptions and the sharing preview are covered in
+[Page metadata and sharing preview](docs/METADATA.md).
 
 For the proposed board page layouts and pending content requirements, see the
 [Directiva design handoff](docs/DIRECTIVA.md).
