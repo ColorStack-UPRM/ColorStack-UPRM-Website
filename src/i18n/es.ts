@@ -140,13 +140,13 @@ export const es = {
     'El capítulo del RUM lleva esa misión al Colegio: un grupo de estudiantes que se organiza para que nadie tenga que averiguar solo cómo se consigue un internship, cómo se prepara una entrevista o a quién se le pregunta.',
   aboutEntryTitle: 'Entrada',
   aboutEntryDescription:
-    'Le enseñamos el camino a estudiantes de primer y segundo año antes de que se sientan tarde.',
+    'Un espacio para que estudiantes del RUM conozcan a sus pares y exploren oportunidades en computación.',
   aboutRetentionTitle: 'Retención',
   aboutRetentionDescription:
-    'Grupos de estudio y mentoría para los cursos que sacan gente del programa.',
+    'Sesiones de estudio de Estructuras de Datos y Programación Avanzada para aprender juntos.',
   aboutSuccessTitle: 'Éxito',
   aboutSuccessDescription:
-    'Práctica de entrevistas, revisión de résumé y contacto directo con reclutadores.',
+    'Práctica de entrevistas técnicas y preparación para la feria de empleo para dar el próximo paso.',
   aboutMeetBoard: 'Conoce la directiva',
 
   // Hero text section
