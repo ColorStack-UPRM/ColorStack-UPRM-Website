@@ -131,7 +131,6 @@ export const en = {
   companies: 'Companies',
   becomeSponsor: 'Become a Sponsor',
   builtBy: 'Built by StackWorks',
-  description: 'ColorStack UPRM | Mayagüez Chapter of ColorStack.',
 
   // About section
   aboutLabel: 'Who we are',

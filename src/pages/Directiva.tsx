@@ -2,11 +2,13 @@ import Container from '../components/Container'
 import Heading from '../components/Heading'
 import Button from '../components/Button'
 import { boardMembers } from '../config/board'
+import usePageMeta from '../hooks/usePageMeta'
 import { useTranslation } from '../i18n/useTranslation'
 import BoardMemberCard from '../components/BoardMemberCard'
 
 export default function Directiva() {
   const { t } = useTranslation()
+  usePageMeta({ title: 'boardPageTitle', description: 'boardIntro' })
 
   return (
     <div className="bg-surface">
