@@ -35,7 +35,7 @@ const variantStyles: Record<ButtonVariant, string> = {
   outline:
     'border border-current bg-transparent text-current hover:bg-current/10 focus-visible:outline-current',
   header:
-    'bg-chapter-green text-chapter-white hover:bg-chapter-green/90 focus-visible:outline-chapter-green',
+    'bg-forest text-chapter-white hover:bg-forest-deep focus-visible:outline-forest',
 }
 
 const baseStyles =

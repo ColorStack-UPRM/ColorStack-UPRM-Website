@@ -10,7 +10,7 @@ export default function NotFound() {
       <Heading level={1}>{t('notFound')}</Heading>
       <Link
         to="/"
-        className="mt-6 inline-block text-chapter-green underline underline-offset-4"
+        className="mt-6 inline-block text-forest underline underline-offset-4"
       >
         {t('returnHome')}
       </Link>

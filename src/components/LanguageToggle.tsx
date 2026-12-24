@@ -10,7 +10,7 @@ export default function LanguageToggle() {
     >
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-y-0 left-0 w-1/2 rounded-full bg-chapter-green transition-transform duration-300 ease-in-out motion-reduce:transition-none ${
+        className={`pointer-events-none absolute inset-y-0 left-0 w-1/2 rounded-full bg-forest transition-transform duration-300 ease-in-out motion-reduce:transition-none ${
           language === 'en' ? 'translate-x-full' : 'translate-x-0'
         }`}
       />

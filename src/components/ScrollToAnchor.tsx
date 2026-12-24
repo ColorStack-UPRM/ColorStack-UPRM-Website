@@ -5,7 +5,7 @@ export default function ScrollToAnchor() {
   const { pathname, hash, key } = useLocation()
 
   useLayoutEffect(() => {
-    const target = document.getElementById(hash.slice(1))
+    const target = hash ? document.getElementById(hash.slice(1)) : null
     if (!target) {
       window.scrollTo({ top: 0, behavior: 'auto' })
       return

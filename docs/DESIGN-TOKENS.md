@@ -60,11 +60,11 @@ section headings. The visual variant is independent of the semantic heading leve
 
 These are the chapter's brand colors. Don't change them.
 
-| Token           | Value     | Use it for                                                        |
-| --------------- | --------- | ----------------------------------------------------------------- |
-| `chapter-green` | `#008b08` | Brand accents, links, active nav state, primary buttons, outlines |
-| `chapter-white` | `#ffffff` | Page background, and text or outlines on dark/green backgrounds   |
-| `chapter-dark`  | `#06130e` | Footer background, dark sections                                  |
+| Token           | Value     | Use it for                                                           |
+| --------------- | --------- | -------------------------------------------------------------------- |
+| `chapter-green` | `#008b08` | Brand accents, wordmarks, large headings, decorative lines, outlines |
+| `chapter-white` | `#ffffff` | Page background, and text or outlines on dark/green backgrounds      |
+| `chapter-dark`  | `#06130e` | Footer background, dark sections                                     |
 
 ### Text on light backgrounds
 
@@ -94,11 +94,11 @@ Taken from `ColorStack-UPRM-demo-completo.pdf`. The mockup's near-black
 
 **Greens**
 
-| Token          | Value     | Use it for                                                      |
-| -------------- | --------- | --------------------------------------------------------------- |
-| `forest`       | `#12784a` | "Hazte miembro" section background, prices on light backgrounds |
-| `forest-deep`  | `#0c3b2a` | "Quiénes somos" section, hero card, featured sponsor tier card  |
-| `forest-muted` | `#144b37` | The large "COLOR … UPRM" footer wordmark only                   |
+| Token          | Value     | Use it for                                                                                                                 |
+| -------------- | --------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `forest`       | `#12784a` | "Hazte miembro" section background, header button, language toggle, active nav link, small green text on light backgrounds |
+| `forest-deep`  | `#0c3b2a` | "Quiénes somos" section, hero card, featured sponsor tier card                                                             |
+| `forest-muted` | `#144b37` | The large "COLOR … UPRM" footer wordmark only                                                                              |
 
 **Surfaces**
 
@@ -144,6 +144,9 @@ WCAG AA needs **4.5:1** for normal text and **3:1** for large text (24px+, or
 | `chapter-white` on `chapter-dark`  | 19.0:1 | Pass                                         |
 | `chapter-green` on `chapter-dark`  | 4.2:1  | Large text only (OK for the footer wordmark) |
 | `chapter-white` on `chapter-green` | 4.47:1 | **Large text only.** Just under 4.5:1        |
+| `chapter-white` on `forest`        | 5.5:1  | Pass (use for small text on green)           |
+| `forest` on `chapter-white`        | 5.5:1  | Pass (use for small green text)              |
+| `highlight` on `chapter-dark`      | 9.1:1  | Pass (use for small green text on dark)      |
 
 Logos and wordmarks have no contrast requirement, so the footer wordmark is
 fine in either color.

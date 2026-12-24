@@ -56,6 +56,10 @@
   --font-stackworks: 'JetBrains Mono', monospace;
 }
 
+html {
+  scroll-padding-top: var(--header-clearance, 0);
+}
+
 body {
   font-family: var(--font-chapter);
 }

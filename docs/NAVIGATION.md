@@ -14,4 +14,7 @@ To release a section:
 
 Navigation links and old-route redirects will then use that section's anchor.
 `ScrollToAnchor` focuses the heading and leaves space for a sticky or fixed header.
+The browser's own fragment scrolling (direct URLs, back and forward) uses the
+same clearance through `scroll-padding-top`, which `useHeaderClearance` keeps in
+sync with the header's height.
 Active links follow the URL's pathname and hash, not the scroll position.

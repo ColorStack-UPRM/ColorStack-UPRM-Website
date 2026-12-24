@@ -53,7 +53,7 @@ export default function About({ boardLinkTo }: AboutProps) {
                 key={title}
                 className="grid gap-3 py-5 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-6"
               >
-                <dt className="font-stackworks text-xs font-medium tracking-[0.15em] uppercase text-chapter-green">
+                <dt className="font-stackworks text-xs font-medium tracking-[0.15em] uppercase text-highlight">
                   {t(title)}
                 </dt>
                 <dd className="text-sm leading-relaxed text-chapter-white/80">
