@@ -92,16 +92,16 @@ export const en = {
   initiativesPastProjects: 'See past projects',
   initiativesStackWorksTitle: 'StackWorks',
   initiativesStackWorksDescription:
-    'The chapter’s planning and building arm. We work in two-week sprints, with a public board and open-source code.',
+    'Build a shared project from issue to pull request. StackWorks gives students a place to practice planning, code review, and teamwork on this website.',
   initiativesWorkshopsTitle: 'Technical workshops',
   initiativesWorkshopsDescription:
-    'Git and GitHub, web fundamentals, algorithms, and technical interview practice.',
+    'Try a tool or programming concept in a focused session, then use it in your own work. Topics in the chapter agenda include Git, Linux, and game development.',
   initiativesMentorshipTitle: 'Mentorship and community',
   initiativesMentorshipDescription:
-    'UPRM alumni support students throughout the semester, sharing experiences and guidance.',
+    'Find peers to learn with, ask questions, and share what you know. Study sessions and community activities make it easier to connect beyond the classroom.',
   initiativesCareerTitle: 'Career preparation',
   initiativesCareerDescription:
-    'Résumé clinics, mock interviews, and guidance on applying for internships on time.',
+    'Practice explaining your work and solving technical problems before an interview. LeetStack, elevator pitch sessions, and career fair preparation offer a place to start.',
   pastProjects: 'Past Projects',
   pastProjectsLabel: 'Past projects',
   pastProjectsHeadline: 'What we’ve built',

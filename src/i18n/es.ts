@@ -93,16 +93,16 @@ export const es = {
   initiativesPastProjects: 'Ver proyectos anteriores',
   initiativesStackWorksTitle: 'StackWorks',
   initiativesStackWorksDescription:
-    'El brazo del capítulo que planifica y construye. Trabajamos en sprints de dos semanas, con board público y código abierto.',
+    'Construye un proyecto compartido desde el issue hasta el pull request. StackWorks ofrece un espacio para practicar planificación, revisión de código y trabajo en equipo en este website.',
   initiativesWorkshopsTitle: 'Talleres técnicos',
   initiativesWorkshopsDescription:
-    'Git y GitHub, fundamentos de web, algoritmos y práctica de entrevistas técnicas.',
+    'Prueba una herramienta o un concepto de programación en una sesión enfocada y aplícalo a tu trabajo. La agenda del capítulo incluye Git, Linux y desarrollo de videojuegos.',
   initiativesMentorshipTitle: 'Mentoría y comunidad',
   initiativesMentorshipDescription:
-    'Egresados del Colegio acompañan a estudiantes durante el semestre, compartiendo experiencias y orientación.',
+    'Encuentra compañeros para aprender, hacer preguntas y compartir lo que sabes. Las sesiones de estudio y actividades de comunidad facilitan conectar fuera del salón.',
   initiativesCareerTitle: 'Preparación de carrera',
   initiativesCareerDescription:
-    'Clínicas de résumé, simulacros de entrevista y guía para aplicar a internships a tiempo.',
+    'Practica cómo presentar tu trabajo y resolver problemas técnicos antes de una entrevista. LeetStack, las sesiones de elevator pitch y la preparación para la feria de empleo son un punto de partida.',
   pastProjects: 'Proyectos Anteriores',
   pastProjectsLabel: 'Proyectos anteriores',
   pastProjectsHeadline: 'Lo que hemos construido',
