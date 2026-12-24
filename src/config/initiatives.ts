@@ -1,4 +1,4 @@
-import type { NumberedRowItem } from '../components/NumberedRows'
+import type { NumberedRowItem } from '../types/numberedRow'
 
 export const initiativeRows = [
   {

@@ -38,7 +38,6 @@ export default function Initiatives() {
           >
             {t('initiativesParticipate')}
           </Button>
-          {/* Shown only while the Past Projects section is available. */}
           {pastProjectsHref && (
             <Button
               variant="coral"
