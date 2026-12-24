@@ -3,6 +3,8 @@
 Official website for the ColorStack chapter at the University of Puerto Rico,
 Mayagüez. Built and maintained by StackWorks.
 
+**Live site:** https://colorstack-uprm-website.colorstack-uprm.workers.dev
+
 ## Purpose
 
 - Introduce the chapter to students, faculty and sponsors
@@ -15,7 +17,7 @@ Mayagüez. Built and maintained by StackWorks.
 - Build tool: Vite
 - Language: TypeScript
 - Styling: Tailwind CSS
-- Hosting: Cloudflare Pages
+- Hosting: Cloudflare Workers
 
 ## Structure
 
@@ -39,6 +41,12 @@ The short version:
 npm install
 npm run dev
 ```
+
+## Maintaining the site
+
+To update events, board members, sponsorship details, membership links or
+branding, and to verify or roll back a deployment, see the
+[Maintenance guide](docs/MAINTENANCE.md).
 
 ## Contributing
 
