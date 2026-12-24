@@ -3,6 +3,7 @@ import Container from '../components/Container'
 import Button from '../components/Button'
 import EventRow, { type EventRowItem } from '../components/EventRow'
 import Heading from '../components/Heading'
+import { instagram } from '../config/community'
 import { events as configuredEvents } from '../config/events'
 import useNow from '../hooks/useNow'
 import { useTranslation } from '../i18n/useTranslation'
@@ -14,7 +15,6 @@ import {
 } from '../lib/events'
 
 // Same in both languages, so it isn't a translation key.
-const instagramHandle = '@colorstackuprm'
 
 function reportProblems(errors: string[]) {
   if (errors.length === 0) return
@@ -101,8 +101,8 @@ export default function Events({ entries = configuredEvents }: EventsProps) {
             {t('eventsInstagramBody')}
           </p>
 
-          <Button variant="outline" href='https://www.instagram.com/colorstackuprm/'>
-            {instagramHandle}
+          <Button variant="outline" href={instagram.url}>
+            {instagram.handle}
           </Button>
         </div>
       </Container>
