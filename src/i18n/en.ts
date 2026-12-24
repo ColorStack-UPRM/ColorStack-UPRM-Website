@@ -139,13 +139,13 @@ export const en = {
     'The UPRM chapter brings that mission to campus: students working together so no one has to figure out alone how to land an internship, prepare for an interview, or whom to ask for help.',
   aboutEntryTitle: 'Entry',
   aboutEntryDescription:
-    'We show first- and second-year students the way before they feel like they are too late.',
+    'A place for UPRM students to meet peers and explore opportunities in computing.',
   aboutRetentionTitle: 'Retention',
   aboutRetentionDescription:
-    'Study groups and mentorship for the courses that push students out of the program.',
+    'Study sessions in data structures and advanced programming help students learn together.',
   aboutSuccessTitle: 'Success',
   aboutSuccessDescription:
-    'Interview practice, résumé reviews, and direct contact with recruiters.',
+    'Technical interview practice and career fair preparation help students take their next step.',
   aboutMeetBoard: 'Meet the board',
 
   // Hero text section
