@@ -1,3 +1,4 @@
+import usePageMeta from '../hooks/usePageMeta'
 import { useTranslation } from '../i18n/useTranslation'
 import Heading from '../components/Heading'
 import Container from '../components/Container'
@@ -6,6 +7,7 @@ import { membershipSteps } from '../config/membershipSteps'
 
 export default function BecomeMember() {
   const { t } = useTranslation()
+  usePageMeta({ title: 'membership', description: 'membershipDescription' })
   return (
     <section className="flex flex-1 bg-forest text-chapter-white">
       <Container className="grid w-full items-start gap-12 py-12 sm:py-16 lg:grid-cols-2 lg:gap-16 lg:py-24">

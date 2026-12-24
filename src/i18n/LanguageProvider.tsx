@@ -24,9 +24,6 @@ export default function LanguageProvider({
 
   useEffect(() => {
     document.documentElement.lang = language
-    document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute('content', translations[language].description)
     try {
       localStorage.setItem(storageKey, language)
     } catch {

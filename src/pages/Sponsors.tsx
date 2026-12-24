@@ -3,10 +3,12 @@ import Container from '../components/Container'
 import Heading from '../components/Heading'
 import SponsorTierCard from '../components/SponsorTierCard'
 import { sponsors, sponsorshipLinks, sponsorTiers } from '../config/sponsors'
+import usePageMeta from '../hooks/usePageMeta'
 import { useTranslation } from '../i18n/useTranslation'
 
 export default function Sponsors() {
   const { t } = useTranslation()
+  usePageMeta({ title: 'sponsors', description: 'sponsorsIntro' })
   const { email, proposal } = sponsorshipLinks
   const hasActions = Boolean(email || proposal)
 

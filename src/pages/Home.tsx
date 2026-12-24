@@ -4,6 +4,7 @@ import WhatWeDo from './WhatWeDo'
 import Initiatives from './Initiatives'
 import PastProjects from './PastProjects'
 import Events from './Events'
+import usePageMeta from '../hooks/usePageMeta'
 import { useTranslation } from '../i18n/useTranslation'
 import Button from '../components/Button'
 import HeroCards from '../components/HeroCards'
@@ -11,6 +12,7 @@ import { heroCards } from '../config/heroCards'
 
 export default function Home() {
   const { t } = useTranslation()
+  usePageMeta({ description: 'chapterDescription' })
   const headline = t('goal')
 
   // This splits up the headline to highlight the last word

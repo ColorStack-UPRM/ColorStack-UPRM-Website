@@ -132,7 +132,6 @@ export const es = {
   companies: 'Empresas',
   becomeSponsor: 'Auspicia el capítulo',
   builtBy: 'Creado por StackWorks',
-  description: 'ColorStack UPRM | Capítulo de ColorStack en Mayagüez.',
 
   // About section
   aboutLabel: 'Quiénes somos',
