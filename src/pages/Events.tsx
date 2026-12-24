@@ -55,7 +55,7 @@ export default function Events({ entries = configuredEvents }: EventsProps) {
       <Container>
         <div className="grid gap-6 lg:grid-cols-[3fr_2fr] lg:items-end lg:gap-16">
           <div>
-            <p className="mb-3 flex items-center gap-3 font-stackworks text-xs tracking-[0.15em] uppercase text-sage-700">
+            <p className="mb-3 flex items-center gap-3 font-stackworks text-xs tracking-[0.15em] uppercase text-sage-800">
               <span
                 aria-hidden="true"
                 className="h-0.5 w-8 shrink-0 bg-accent"

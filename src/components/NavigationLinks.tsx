@@ -32,7 +32,7 @@ export default function NavigationLinks({
                 isActive ? (to.includes('#') ? 'location' : 'page') : undefined
               }
               onClick={onNavigate}
-              className={`relative flex min-h-12 items-center py-3 text-xs font-bold tracking-widest uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-chapter-green motion-reduce:transition-none ${isActive ? 'text-chapter-green' : 'text-ink-muted hover:text-chapter-green'}`}
+              className={`relative flex min-h-12 items-center py-3 text-xs font-bold tracking-widest uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-chapter-green motion-reduce:transition-none ${isActive ? 'text-forest' : 'text-ink-muted hover:text-forest'}`}
             >
               {t(label)}
               <span
