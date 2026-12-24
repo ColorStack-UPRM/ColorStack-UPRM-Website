@@ -1,5 +1,6 @@
 import LanguageToggle from './LanguageToggle'
 import useActiveHomeSection from '../hooks/useActiveHomeSection'
+import useHeaderClearance from '../hooks/useHeaderClearance'
 import { useTranslation } from '../i18n/useTranslation'
 import { useRef, useState } from 'react'
 import Brand from './Brand'
@@ -13,6 +14,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false)
   const headerRef = useRef<HTMLElement>(null)
   const activeTo = useActiveHomeSection(headerRef, open)
+  useHeaderClearance(headerRef)
   const toggleRef = useRef<HTMLButtonElement>(null)
   const closeNavigation = () => setOpen(false)
 
